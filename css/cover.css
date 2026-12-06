@@ -1,0 +1,145 @@
+/* Экран 1. Обложка: свечение → надпись «COLOR VIEW» → геккон на «C» → веер карточек View.
+   Всё лежит друг на друге — grid-стопка: каждый слой в ячейке 1 / 1,
+   место задаём выравниванием и отступом от верхнего (и левого) края. */
+
+/* Обложка — над следующими экранами: карточка 01 при скролле уезжает на экран 2
+   и должна лететь поверх него */
+.cover {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: var(--screen);
+}
+
+.cover > *,
+.cover::before {
+  grid-area: 1 / 1;
+}
+
+/* Мягкое серое свечение за надписью.
+   filter делает его отдельным слоем поверх обычного потока —
+   опускаем под всё через z-index внутри изолированной .cover */
+.cover::before {
+  content: "";
+  z-index: -1;
+  justify-self: center;
+  align-self: start;
+  width: calc(1007 * var(--px));
+  height: calc(151 * var(--px));
+  margin-top: calc(285 * var(--px));
+  border-radius: 50%;
+  background: var(--c-glow);
+  filter: blur(calc(75 * var(--px)));
+}
+
+.cover__title {
+  justify-self: center;
+  align-self: start;
+  margin-top: calc(135 * var(--px));
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: calc(206 * var(--px));
+  font-weight: 400;
+  line-height: calc(164 * var(--px));
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cover__gecko {
+  justify-self: start;
+  align-self: start;
+  width: calc(208 * var(--px));
+  margin: calc(70 * var(--px)) 0 0 calc(131 * var(--px));
+}
+
+/* ---------- Карточки View ---------- */
+
+/* Веер — своя grid-стопка: карточки лежат вразброс,
+   у каждой координаты, наклон и слой (кто кого перекрывает). */
+.cover__views {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+}
+
+.view {
+  grid-area: 1 / 1;
+  z-index: var(--layer);
+  margin: calc(var(--y) * var(--px)) 0 0 calc(var(--x) * var(--px));
+  rotate: calc(var(--angle) * 1deg);
+}
+
+/* x, y — левый верхний угол карточки до поворота (поворот — вокруг центра) */
+.view--01 { --x: 588;  --y: 372; --angle: 3;   --layer: 2; }
+.view--02 { --x: 281;  --y: 355; --angle: 8;   --layer: 3; }
+.view--03 { --x: 79;   --y: 391; --angle: -4;  --layer: 4; }
+.view--04 { --x: 817;  --y: 427; --angle: 11;  --layer: 1; }
+.view--05 { --x: 410;  --y: 453; --angle: -8;  --layer: 7; }
+.view--06 { --x: 1019; --y: 346; --angle: 3;   --layer: 5; }
+.view--07 { --x: 730;  --y: 300; --angle: -10; --layer: 6; }
+
+/* Сама карточка-полароид: подпись сверху, «снимок» под ней */
+.view__card {
+  display: grid;
+  row-gap: calc(1 * var(--px));
+  padding: calc(2 * var(--px)) calc(13 * var(--px)) calc(10 * var(--px));
+  background: var(--c-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Карточка 07 приподнята — у неё дополнительная тень */
+.view--07 .view__card {
+  box-shadow:
+    var(--shadow-card),
+    calc(-7 * var(--px)) calc(43 * var(--px)) calc(18 * var(--px)) rgb(0 0 0 / 5%);
+}
+
+/* «View ——— 01»: слово и номер на одной базовой линии, между ними тонкая линия */
+.view__caption {
+  display: flex;
+  align-items: baseline;
+  margin-right: calc(-3 * var(--px));
+  font-size: calc(16 * var(--px));
+  line-height: calc(21 * var(--px));
+}
+
+.view__caption::after {
+  content: "";
+  flex: 1;
+  order: 1;
+  align-self: center;
+  margin: 0 calc(8 * var(--px)) 0 calc(4 * var(--px));
+  border-top: calc(1 * var(--px)) solid var(--c-photo);
+}
+
+.view__number {
+  order: 2;
+  font-size: calc(13 * var(--px));
+  line-height: calc(17 * var(--px));
+}
+
+/* «Снимок»: серый кадр, внутри размытая цветная каракуля (img/view-NN.svg) */
+.view__photo {
+  width: calc(172 * var(--px));
+  height: calc(223 * var(--px));
+  overflow: clip;
+  background: var(--c-photo);
+}
+
+.view__ink {
+  width: 100%;
+  filter: blur(calc(7 * var(--px)));
+}
+
+/* Каракуля View 01 меняет цвет и размытие от кнопки пульта (экран 2):
+   --hue и --blur задаются состоянием кнопки, рывок --burst добавляет всплеск размытия.
+   Размытие не опускается ниже 6 — каракуля никогда не бывает чёткой. */
+.view--01 .view__ink {
+  filter:
+    blur(calc((var(--blur) + 8 * sin(var(--burst) * 180deg)) * var(--px)))
+    hue-rotate(var(--hue));
+}
+
+.poster:has(.mixer__press-input--a:checked) .view--01 .view__ink { --hue: 100deg; --blur: 11; }
+.poster:has(.mixer__press-input--b:checked) .view--01 .view__ink { --hue: 220deg; --blur: 6; }
+.poster:has(.mixer__press-input--c:checked) .view--01 .view__ink { --hue: 320deg; --blur: 9; }

@@ -1,0 +1,84 @@
+/* Экран 2 — движение.
+
+   Пульт работает всегда, но очень медленно (почти незаметно) — у каждого элемента
+   своя анимация переменной --idle (0 → 1).
+   Каждое нажатие на геккона с кнопкой — рывок: на .poster играет --burst (0 → 1, 4000 мс,
+   ease-in-out — разгон и торможение). Положение элементов = медленная часть + рывок,
+   рывок в начале и в конце равен нулю (или целому кругу) — поэтому без скачков.
+   Нажатия идут по кругу a → b → c: у каждого состояния своя копия анимации,
+   смена имени перезапускает рывок.
+
+   Что ускоряется:
+     точки на проводах   — медленно: круг 32 / 26 с; рывок: +3 круга;
+     шарики в колбах     — медленно: вниз-вверх на треть своей зоны за 18–26 с;
+                           рывок: два «нырка» до низа своей зоны (полосы стоят на месте);
+     кружок тумблера     — так же, но по горизонтали: медленно влево на 30 за 21 с,
+                           рывок — два хода до левого края дорожки;
+     столбики уровней    — медленно: ±10 за 12–17 с; рывок: 2–3 колебания до 30–50;
+     каракуля View 01    — см. cover-motion.css (цвет по состоянию + всплеск размытия).
+
+   Кнопка (обычное / наведение / нажатие) — в mixer.css, пока без анимации. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Рывок по нажатию ---------- */
+
+  .poster:has(.mixer__press-input--a:checked) { animation: burst-a 4000ms ease-in-out; }
+  .poster:has(.mixer__press-input--b:checked) { animation: burst-b 4000ms ease-in-out; }
+  .poster:has(.mixer__press-input--c:checked) { animation: burst-c 4000ms ease-in-out; }
+
+  /* ---------- Точки на проводах ---------- */
+
+  .mixer__dot {
+    animation: idle var(--lap) linear infinite;
+  }
+
+  .mixer__dot--top    { --lap: 32000ms; }
+  .mixer__dot--bottom { --lap: 25600ms; }
+
+  /* ---------- Шарики в колбах ----------
+     --rest — медленное опускание, --dive — глубина нырка при рывке (в сумме — нижняя граница зоны) */
+
+  .flask__ball {
+    translate: 0 calc((var(--rest) * var(--idle) + var(--dive) * (1 - cos(var(--burst) * 720deg)) / 2) * var(--px));
+    animation: idle var(--slosh) ease-in-out infinite alternate;
+  }
+
+  .flask__ball--pink  { --slosh: 18000ms; --rest: 5;  --dive: 11; }
+  .flask__ball--blue  { --slosh: 24000ms; --rest: 18; --dive: 38; }
+  .flask__ball--mint  { --slosh: 20000ms; --rest: 8;  --dive: 16; }
+  .flask__ball--amber { --slosh: 22000ms; --rest: 9;  --dive: 19; }
+  .flask__ball--lime  { --slosh: 26000ms; --rest: 18; --dive: 38; }
+
+  /* ---------- Кружок тумблера ----------
+     Ходит по своей дорожке влево и обратно, как шарики в колбах, только по горизонтали.
+     Дорожка 161, кружок 62 → ход до 99: медленно 30, рывком ещё до 69 */
+
+  .switch__knob {
+    translate: calc((-30 * var(--idle) - 69 * (1 - cos(var(--burst) * 720deg)) / 2) * var(--px)) 0;
+    animation: idle 21000ms ease-in-out infinite alternate;
+  }
+
+  /* ---------- Столбики уровней ----------
+     --swing — размах рывка (минус — сначала вверх), --waves — сколько колебаний за рывок */
+
+  .levels__bar {
+    translate: 0 calc((10 * sin(var(--idle) * 360deg) + var(--swing) * sin(var(--burst) * var(--waves) * 360deg)) * var(--px));
+    animation: idle var(--sway) linear infinite;
+  }
+
+  .levels__item--1 { --sway: 14000ms; --swing: -40; --waves: 2; }
+  .levels__item--2 { --sway: 17000ms; --swing: 50;  --waves: 3; }
+  .levels__item--3 { --sway: 12000ms; --swing: -45; --waves: 2; }
+  .levels__item--4 { --sway: 15000ms; --swing: 30;  --waves: 3; }
+  .levels__item--5 { --sway: 13000ms; --swing: -36; --waves: 2; }
+}
+
+@keyframes idle {
+  to { --idle: 1; }
+}
+
+/* Три одинаковые копии: смена имени перезапускает анимацию при каждом нажатии */
+@keyframes burst-a { from { --burst: 0; } to { --burst: 1; } }
+@keyframes burst-b { from { --burst: 0; } to { --burst: 1; } }
+@keyframes burst-c { from { --burst: 0; } to { --burst: 1; } }

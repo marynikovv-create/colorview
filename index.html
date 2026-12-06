@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color View — спроецируй цвет</title>
+  <meta name="description" content="Веб-плакат Color View: цвет, эмоции и память о них.">
+
+  <link rel="preload" href="fonts/tt-autonomous-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/involve-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cover.css">
+  <link rel="stylesheet" href="css/cover-motion.css">
+  <link rel="stylesheet" href="css/mixer.css">
+  <link rel="stylesheet" href="css/mixer-motion.css">
+</head>
+<body>
+  <main class="poster">
+
+    <!-- Экран 1. Обложка: надпись, геккон на букве «C», веер карточек View 01–07 -->
+    <section class="cover" aria-labelledby="cover-title">
+
+      <h1 class="cover__title" id="cover-title">Color<br> View</h1>
+
+      <img class="cover__gecko" src="img/gecko-cover.svg" width="208" height="186" alt="" decoding="async">
+
+      <!-- Веер карточек: порядок в списке — по номерам, кто кого перекрывает — в CSS.
+           Карточка 01 при скролле переезжает на экран 2 (cover-motion.css) -->
+      <ol class="cover__views">
+        <li class="view view--01">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">01</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-01.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+        <li class="view view--02">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">02</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-02.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+        <li class="view view--03">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">03</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-03.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+        <li class="view view--04">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">04</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-04.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+        <li class="view view--05">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">05</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-05.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+        <li class="view view--06">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">06</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-06.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+        <li class="view view--07">
+          <figure class="view__card">
+            <figcaption class="view__caption">View <span class="view__number">07</span></figcaption>
+            <div class="view__photo">
+              <img class="view__ink" src="img/view-07.svg" width="172" height="223" alt="" decoding="async">
+            </div>
+          </figure>
+        </li>
+      </ol>
+
+    </section>
+
+    <!-- Экран 2. Пульт: провода с бегущими точками, две колбы с цветными уровнями, тумблер,
+         слот для карточки View 01 (она приезжает с обложки), панель уровней, геккон у кнопки.
+         Пульт работает всегда очень медленно; нажатие на геккона с кнопкой даёт рывок (mixer-motion.css). -->
+    <section class="mixer" aria-label="Пульт цвета">
+
+      <!-- Провода: по ним бегут точки — анимируется положение на линии, поэтому SVG в разметке.
+           Координаты — в системе экрана из Figma (viewBox начинается с 276, 48).
+           Точка — штрих нулевой длины с круглым концом, бежит через stroke-dashoffset. -->
+      <svg class="mixer__wires" viewBox="276 48 374 658" aria-hidden="true">
+        <g fill="none" stroke="#313131">
+          <path class="mixer__wire" id="wire-top" d="M426 327V78A20 20 0 0 0 406 58H306A20 20 0 0 0 286 78V327" stroke-width="2"/>
+          <path class="mixer__wire" id="wire-bottom" d="M640 695H446A20 20 0 0 1 426 675V380" stroke-width="2"/>
+          <path class="mixer__dot mixer__dot--top" d="M426 327V78A20 20 0 0 0 406 58H306A20 20 0 0 0 286 78V327" pathLength="100"/>
+          <path class="mixer__dot mixer__dot--bottom" d="M640 695H446A20 20 0 0 1 426 675V380" pathLength="100"/>
+        </g>
+      </svg>
+
+      <!-- Колбы: цветные полосы стоят, шарики ходят каждый в своей полосе -->
+      <div class="flask flask--left" aria-hidden="true">
+        <div class="flask__tube">
+          <span class="flask__band flask__band--blue"></span>
+          <span class="flask__band flask__band--pink"></span>
+          <span class="flask__ball flask__ball--pink"></span>
+          <span class="flask__ball flask__ball--blue"></span>
+        </div>
+      </div>
+
+      <div class="flask flask--right" aria-hidden="true">
+        <div class="flask__tube">
+          <span class="flask__band flask__band--lime"></span>
+          <span class="flask__band flask__band--mint"></span>
+          <span class="flask__band flask__band--amber"></span>
+          <span class="flask__ball flask__ball--mint"></span>
+          <span class="flask__ball flask__ball--amber"></span>
+          <span class="flask__ball flask__ball--lime"></span>
+        </div>
+      </div>
+
+      <div class="switch" aria-hidden="true">
+        <span class="switch__track"></span>
+        <span class="switch__knob"></span>
+      </div>
+
+      <!-- Панель уровней справа от карточки -->
+      <ul class="levels">
+        <li class="levels__item levels__item--1"><span class="levels__track"><span class="levels__bar"></span></span>-3</li>
+        <li class="levels__item levels__item--2"><span class="levels__track"><span class="levels__bar"></span></span>-2</li>
+        <li class="levels__item levels__item--3"><span class="levels__track"><span class="levels__bar"></span></span>-1</li>
+        <li class="levels__item levels__item--4"><span class="levels__track"><span class="levels__bar"></span></span>-0,5</li>
+        <li class="levels__item levels__item--5"><span class="levels__track"><span class="levels__bar"></span></span>1</li>
+      </ul>
+
+      <!-- Зона запуска: геккон и кнопка. Каждое нажатие — рывок анимаций пульта и новый цвет каракули View 01.
+           Три радиокнопки по кругу (a → b → c → a): над зоной всегда видна label следующей,
+           поэтому каждое нажатие меняет состояние и перезапускает рывок (.poster:has(…:checked)) -->
+      <div class="mixer__start">
+        <input class="mixer__press-input mixer__press-input--a visually-hidden" type="radio" name="mixer-press" id="mixer-press-a" aria-label="Нажать кнопку пульта">
+        <input class="mixer__press-input mixer__press-input--b visually-hidden" type="radio" name="mixer-press" id="mixer-press-b" aria-label="Нажать кнопку пульта">
+        <input class="mixer__press-input mixer__press-input--c visually-hidden" type="radio" name="mixer-press" id="mixer-press-c" aria-label="Нажать кнопку пульта">
+        <span class="mixer__button"></span>
+        <img class="mixer__gecko" src="img/gecko-back.svg" width="359" height="236" alt="" decoding="async">
+        <label class="mixer__press mixer__press--a" for="mixer-press-a"></label>
+        <label class="mixer__press mixer__press--b" for="mixer-press-b"></label>
+        <label class="mixer__press mixer__press--c" for="mixer-press-c"></label>
+      </div>
+
+    </section>
+
+  </main>
+</body>
+</html>

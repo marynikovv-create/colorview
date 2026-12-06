@@ -1,0 +1,260 @@
+/* Экран 2. Пульт: провода → колбы → тумблер → панель уровней → геккон с кнопкой.
+   Слот карточки View 01 пустой: её привозит скролл с обложки.
+   Раскладка — grid-стопка, как на обложке: все слои в ячейке 1 / 1,
+   место — отступами от левого верхнего угла экрана (числа — пиксели Figma). */
+
+.mixer {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  height: var(--screen);
+}
+
+.mixer > * {
+  grid-area: 1 / 1;
+  margin: calc(var(--y) * var(--px)) 0 0 calc(var(--x) * var(--px));
+}
+
+/* ---------- Провода ---------- */
+
+.mixer__wires {
+  --x: 276;
+  --y: 48;
+  width: calc(374 * var(--px));
+}
+
+/* Точка: штрих нулевой длины с круглым концом. Длина пути условно 100,
+   stroke-dashoffset = −(доля пути, где стоит точка в макете) − пройденное.
+   --idle (медленный круг) и --burst (рывок по нажатию) — анимируемые переменные, см. mixer-motion.css */
+.mixer__dot {
+  stroke-width: 20;
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  stroke-dashoffset: calc(var(--at) - var(--idle) * 100 - var(--burst) * 300);
+}
+
+.mixer__dot--top    { --at: -71; }
+.mixer__dot--bottom { --at: -27; }
+
+/* ---------- Колбы ---------- */
+
+.flask {
+  padding: calc(10 * var(--px)) calc(10 * var(--px)) calc(11 * var(--px)) calc(11 * var(--px));
+  border-radius: calc(42 * var(--px));
+  background: var(--c-panel);
+  box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--c-edge);
+}
+
+.flask--left  { --x: 244; --y: 220; }
+.flask--right { --x: 385; --y: 102; }
+
+/* Внутренность колбы — своя стопка; что выходит за края, обрезается */
+.flask__tube {
+  display: grid;
+  align-items: start;
+  width: calc(63 * var(--px));
+  height: calc(var(--h) * var(--px));
+  overflow: clip;
+  border-radius: calc(32 * var(--px));
+}
+
+.flask--left  .flask__tube { --h: 204; }
+.flask--right .flask__tube { --h: 303; }
+
+.flask__band,
+.flask__ball {
+  grid-area: 1 / 1;
+  margin-top: calc(var(--top) * var(--px));
+  border-radius: calc(32 * var(--px));
+  background: var(--color);
+}
+
+.flask__band {
+  height: calc(var(--length) * var(--px));
+}
+
+.flask__ball {
+  height: calc(62 * var(--px));
+  border-radius: 50%;
+}
+
+/* Полосы стоят на месте, двигаются только шарики (в mixer-motion.css).
+   top — от верха трубки */
+.flask__band--pink  { --top: 0;   --length: 141; --color: #ff8fe4; }
+.flask__band--blue  { --top: 49;  --length: 155; --color: #519fe3; }
+.flask__band--mint  { --top: 0;   --length: 161; --color: #31e0ac; }
+.flask__band--amber { --top: 87;  --length: 153; --color: #ffaf20; }
+.flask__band--lime  { --top: 148; --length: 155; --color: #c6fb80; }
+
+.flask__ball--pink  { --top: 0;   --color: #fa6bd7; }
+.flask__ball--blue  { --top: 79;  --color: #51b1e9; }
+.flask__ball--mint  { --top: 0;   --color: #32f4ba; }
+.flask__ball--amber { --top: 87;  --color: #ffcf40; }
+.flask__ball--lime  { --top: 178; --color: #9aef69; }
+
+/* ---------- Тумблер (кружок ходит по дорожке — mixer-motion.css) ---------- */
+
+.switch {
+  --x: 335;
+  --y: 491;
+  display: grid;
+  padding: calc(11 * var(--px)) calc(10 * var(--px));
+  border-radius: calc(42 * var(--px));
+  background: var(--c-panel);
+  box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--c-edge);
+}
+
+.switch__track,
+.switch__knob {
+  grid-area: 1 / 1;
+  height: calc(63 * var(--px));
+  border-radius: calc(32 * var(--px));
+}
+
+.switch__track {
+  width: calc(161 * var(--px));
+  background: #ff7f7f;
+}
+
+.switch__knob {
+  justify-self: end;
+  width: calc(62 * var(--px));
+  border-radius: 50%;
+  background: #ff4646;
+}
+
+/* ---------- Панель уровней ---------- */
+
+.levels {
+  --x: 901;
+  --y: 160;
+  display: flex;
+  gap: calc(15 * var(--px));
+  padding: calc(15 * var(--px)) calc(12 * var(--px)) calc(11 * var(--px)) calc(16 * var(--px));
+  border-radius: calc(20 * var(--px));
+  background: var(--c-panel);
+  box-shadow: inset 0 0 0 calc(1 * var(--px)) var(--c-edge);
+  font-size: calc(13 * var(--px));
+  line-height: calc(17 * var(--px));
+}
+
+/* Столбик: дорожка, под ней подпись по центру */
+.levels__item {
+  display: grid;
+  grid-template-columns: calc(20 * var(--px));
+  justify-items: center;
+  row-gap: calc(7 * var(--px));
+}
+
+.levels__track {
+  display: grid;
+  align-items: end;
+  width: 100%;
+  height: calc(158 * var(--px));
+  overflow: clip;
+  border-radius: calc(10 * var(--px));
+  background: var(--c-track);
+  box-shadow: inset 0 0 0 calc(1 * var(--px)) var(--c-edge);
+}
+
+/* Уровень: видимая высота --level из макета + запас 60 снизу (под краем дорожки),
+   чтобы при движении вверх низ столбика не отрывался */
+.levels__bar {
+  height: calc((var(--level) + 60) * var(--px));
+  margin-bottom: calc(-60 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: linear-gradient(#363636, #666 calc(var(--level) * var(--px)), #666);
+}
+
+.levels__item--1 { --level: 97; }
+.levels__item--2 { --level: 76; }
+.levels__item--3 { --level: 79; }
+.levels__item--4 { --level: 114; }
+.levels__item--5 { --level: 105; }
+
+/* ---------- Геккон с кнопкой — зона запуска ---------- */
+
+/* Блок охватывает кнопку и геккона; внутри — своя стопка.
+   Поверх — три прозрачные label на всю зону, видна всегда одна — следующая по кругу a → b → c → a.
+   Так каждое нажатие меняет состояние, и рывок анимации перезапускается (mixer-motion.css). */
+.mixer__start {
+  --x: 602;
+  --y: 505;
+  display: grid;
+  align-items: start;
+  justify-items: start;
+}
+
+.mixer__button,
+.mixer__gecko,
+.mixer__press {
+  grid-area: 1 / 1;
+}
+
+.mixer__press {
+  display: none;
+  place-self: stretch;
+  cursor: pointer;
+}
+
+.mixer__start:not(:has(:checked)) .mixer__press--a,
+.mixer__start:has(.mixer__press-input--c:checked) .mixer__press--a,
+.mixer__start:has(.mixer__press-input--a:checked) .mixer__press--b,
+.mixer__start:has(.mixer__press-input--b:checked) .mixer__press--c {
+  display: block;
+}
+
+.mixer__gecko {
+  width: calc(359 * var(--px));
+  margin-left: calc(54 * var(--px));
+}
+
+/* Кнопка-шайба: белая крышка на сером цилиндре.
+   Стенки — прямоугольник с эллиптическими углами (радиус 44 × 14): сверху он спрятан
+   под крышкой, снизу даёт закруглённое дно. Высота шайбы 41, крышка 29.
+   Три состояния — через переменные; рисовку и анимацию пользователь сделает позже. */
+.mixer__button {
+  --cap: #fff;
+  --side: var(--c-photo);
+  --press: 0;
+  display: grid;
+  align-items: start;
+  width: calc(88 * var(--px));
+  margin-top: calc(164 * var(--px));
+}
+
+.mixer__button::before,
+.mixer__button::after {
+  content: "";
+  grid-area: 1 / 1;
+  margin-top: calc(var(--press) * var(--px));
+}
+
+.mixer__button::before {
+  height: calc((41 - var(--press)) * var(--px));
+  border-radius: 50% / calc(14 * var(--px));
+  background: var(--side);
+}
+
+.mixer__button::after {
+  height: calc(29 * var(--px));
+  border-radius: 50%;
+  background: var(--cap);
+}
+
+/* Наведение */
+.mixer__start:hover .mixer__button {
+  --cap: #f7f7f7;
+}
+
+/* Нажатие: крышка опускается к низу */
+.mixer__start:active .mixer__button {
+  --cap: #f2f2f2;
+  --press: 8;
+}
+
+/* Фокус с клавиатуры */
+.mixer__start:has(:focus-visible) .mixer__button::after {
+  outline: calc(2 * var(--px)) solid var(--c-ink);
+  outline-offset: calc(2 * var(--px));
+}

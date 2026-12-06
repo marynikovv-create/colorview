@@ -1,0 +1,66 @@
+/* Экран 1 — движение.
+
+   1. Все карточки покачиваются — всегда, каждая в своём темпе.
+      Качается .view__card (поворот ±2°), а не .view: у .view свой наклон и переезд.
+
+   2. Карточка 01 привязана к скроллу: пока страница прокручивается на высоту экрана,
+      она едет вниз и встаёт в слот экрана 2 (как во фрейме 505):
+      сдвиг (−2, 570), масштаб 136 %, наклон тот же. Кадр «снимка» светлеет #ededed → #f2f2f2.
+      ease-out — в начале карточка идёт чуть быстрее скролла, к концу мягко «садится» в слот.
+      Без поддержки scroll-driven animations (и с reduced motion) карточка остаётся в веере.
+
+   3. Каракуля View 01 по нажатию кнопки пульта плавно меняет цвет (hue-rotate) и базовое размытие
+      за 1600 мс; во время рывка размытие ещё и вспыхивает (+8 на пике). Формула — в cover.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .view__card {
+    animation: wobble var(--wobble) ease-in-out var(--wobble-delay) infinite alternate;
+  }
+
+  .view--01 { --wobble: 3200ms; --wobble-delay: -1200ms; }
+  .view--02 { --wobble: 2800ms; --wobble-delay: -400ms; }
+  .view--03 { --wobble: 3600ms; --wobble-delay: -2100ms; }
+  .view--04 { --wobble: 3000ms; --wobble-delay: -900ms; }
+  .view--05 { --wobble: 3400ms; --wobble-delay: -2600ms; }
+  .view--06 { --wobble: 2600ms; --wobble-delay: -1700ms; }
+  .view--07 { --wobble: 3800ms; --wobble-delay: -300ms; }
+
+  .view--01 .view__ink {
+    transition: --hue 1600ms ease-in-out, --blur 1600ms ease-in-out;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .view--01,
+    .view--01 .view__photo {
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--screen);
+    }
+
+    .view--01 {
+      animation-name: view-travel;
+    }
+
+    .view--01 .view__photo {
+      animation-name: photo-tint;
+    }
+  }
+}
+
+@keyframes wobble {
+  from { rotate: -2deg; }
+  to   { rotate: 2deg; }
+}
+
+@keyframes view-travel {
+  to {
+    translate: calc(-2 * var(--px)) calc(570 * var(--px));
+    scale: 136%;
+  }
+}
+
+@keyframes photo-tint {
+  to { background-color: var(--c-panel); }
+}

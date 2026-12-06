@@ -1,0 +1,59 @@
+/* Переменные: цвета, шрифты, тени, единица масштаба */
+
+/* Анимируемые переменные (см. *-motion.css).
+   --idle  — фаза медленного фонового движения у каждого элемента своя (0 → 1).
+   --burst — рывок по нажатию кнопки пульта: одна анимация на .poster (0 → 1),
+             её значение наследуют все, кто ускоряется (точки, шарики, столбики, каракуля).
+   --hue, --blur — цвет и размытие каракули View 01, плавно меняются при смене состояния. */
+@property --idle {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --burst {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hue {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --blur {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 7;
+}
+
+:root {
+  --c-paper: #fafafa;
+  --c-grid: #f2f2f2;
+  --c-glow: #e9e9e9;
+  --c-ink: #313131;
+  --c-text: #000;
+  --c-card: #fff;
+  --c-photo: #ededed;
+  --c-panel: #f2f2f2;
+  --c-track: #e4e4e4;
+  --c-edge: rgb(0 0 0 / 2%);
+
+  --font-display: "TT Autonomous", sans-serif;
+  --font-text: "Involve", sans-serif;
+
+  /* Один пиксель макета (артборд Figma — 1280px).
+     cqi считается от ближайшего контейнера — .poster */
+  --px: calc(100cqi / 1280);
+
+  /* Высота одного экрана макета */
+  --screen: calc(800 * var(--px));
+
+  /* Мягкая тень карточек (из Figma, три слоя) */
+  --shadow-card:
+    0 calc(3 * var(--px)) calc(7 * var(--px)) rgb(0 0 0 / 3%),
+    0 calc(13 * var(--px)) calc(13 * var(--px)) rgb(0 0 0 / 3%),
+    0 calc(29 * var(--px)) calc(17 * var(--px)) rgb(0 0 0 / 2%);
+}

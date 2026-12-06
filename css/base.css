@@ -1,0 +1,51 @@
+/* Шрифты и общие стили плаката */
+
+@font-face {
+  font-family: "TT Autonomous";
+  src: url("../fonts/tt-autonomous-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Involve";
+  src: url("../fonts/involve-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+body {
+  background: var(--c-paper);
+  color: var(--c-text);
+  font-family: var(--font-text);
+}
+
+/* Плакат — контейнер, от его ширины считается --px.
+   Фон — сетка из макета: 9 колонок с линией посередине
+   и 6 рядов на экран с линией по границе ряда. */
+.poster {
+  container-type: inline-size;
+  overflow-x: clip;
+  background-color: var(--c-paper);
+  background-image:
+    linear-gradient(to right,
+      transparent calc(50% - var(--px)),
+      var(--c-grid) 0 calc(50% + var(--px)),
+      transparent 0),
+    linear-gradient(to bottom,
+      transparent calc(50% - var(--px)),
+      var(--c-grid) 0 calc(50% + var(--px)),
+      transparent 0);
+  background-size: calc(100% / 9) calc(var(--screen) / 6);
+  background-position: 0 calc(var(--screen) / -12);
+}
+
+/* Скрыто визуально, но доступно скринридерам и клавиатуре */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
