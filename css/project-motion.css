@@ -1,0 +1,72 @@
+/* Экран 4 — движение.
+
+   1. Шарики идут по траекториям в координатах SVG (270 × 270) и обратно.
+   2. График: чёрные шарики всегда ходят вправо и влево внутри дорожки, каждый в своём темпе.
+      Анимация --idle (0 → 1) общая с экраном 2 (@keyframes idle — в mixer-motion.css). */
+
+/* При уходе курсора останавливаем текущую фазу и плавно сокращаем
+   пройденный путь до нуля, не срезая углы на обратном пути. */
+@property --tile-reach {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile--pink {
+    --route: path("M225 225V127C225 57 178 45 102 45H45");
+    --travel: 1500ms;
+  }
+
+  .tile--sun {
+    --route: path("M225 45C168 45 135 66 135 135");
+    --travel: 950ms;
+  }
+
+  .tile--sea {
+    --route: path("M45 135V180A45 45 0 0 0 135 180V80Q135 45 170 45H225");
+    --travel: 1900ms;
+    --drop: 64;
+  }
+
+  .tile:is(:hover, :active, :has(:focus-visible)) {
+    --paw-shift: var(--drop, 101);
+    --play: running;
+    --reach: 1;
+  }
+
+  /* На сенсорном экране касание оставляет фокус на выбранном квадрате. */
+  @media (hover: none) {
+    .tile:focus-within {
+      --paw-shift: var(--drop, 101);
+      --play: running;
+      --reach: 1;
+    }
+  }
+
+  .tile__paw img {
+    translate: 0 calc(var(--paw-shift, 0) * var(--px));
+    transition: translate 420ms ease-in-out;
+  }
+
+  .tile__ball {
+    offset-path: var(--route);
+    transform-box: fill-box;
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    offset-distance: calc(var(--idle) * var(--tile-reach) * 100%);
+    animation: idle var(--travel) ease-in-out 180ms infinite alternate var(--play, paused);
+    --tile-reach: var(--reach, 0);
+    transition: --tile-reach 550ms ease-out;
+  }
+
+  /* --run — ход шарика (минус — влево) */
+  .graph__ball {
+    translate: calc(var(--run) * var(--idle) * var(--px)) 0;
+    animation: idle var(--run-time) ease-in-out var(--run-delay) infinite alternate;
+  }
+
+  .graph__ball--1 { --run: -200; --run-time: 5000ms; --run-delay: -1000ms; }
+  .graph__ball--2 { --run: 380;  --run-time: 7000ms; --run-delay: -3500ms; }
+  .graph__ball--3 { --run: -330; --run-time: 6000ms; --run-delay: -2000ms; }
+}

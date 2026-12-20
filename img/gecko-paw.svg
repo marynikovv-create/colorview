@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="300" viewBox="0 0 180 300">
+  <defs>
+    <linearGradient id="gecko-paw-skin" x1="90" y1="73" x2="90" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#929292"/>
+      <stop offset="50%" stop-color="#5fbcbc"/>
+      <stop offset="100%" stop-color="#1de2e2"/>
+    </linearGradient>
+
+  </defs>
+  <path fill="url(#gecko-paw-skin)" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" d="
+    M54 0H136C151 80 96 87 101 130C105 156 119 188 106 201
+    C149 214 188 235 169 261C151 285 123 254 112 233
+    C110 268 95 310 64 294C40 282 55 252 66 239
+    C36 243 1 244 4 222C7 196 45 193 75 199
+    C58 174 43 124 44 97C45 70 55 29 54 0Z"/>
+</svg>

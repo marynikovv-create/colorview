@@ -1,0 +1,152 @@
+/* Телефон: --unit — координаты макета 292 × 2000, --px — масштаб деталей. */
+.poster {
+  --unit: calc(100cqi / 292);
+  --px: calc(.375 * var(--unit));
+  --screen: calc(480 * var(--unit));
+  background-size: calc(100% / 9) calc(30.3 * var(--unit));
+  background-position: 0 0;
+}
+
+/* Обложка: три карточки сверху, четыре снизу. */
+.cover::before {
+  width: 90%;
+  margin-top: calc(190 * var(--unit));
+}
+
+.cover__title {
+  margin-top: calc(163 * var(--unit));
+  font-size: calc(56 * var(--unit));
+  line-height: 1;
+}
+
+.cover__gecko {
+  width: calc(83 * var(--unit));
+  margin: calc(137 * var(--unit)) 0 0 calc(10 * var(--unit));
+}
+
+.view {
+  margin: calc(var(--y) * var(--unit)) 0 0 calc(var(--x) * var(--unit));
+}
+
+.view--04 { --x: 26;  --y: 26; }
+.view--03 { --x: 110; --y: 61; }
+.view--06 { --x: 191; --y: 33; }
+.view--05 { --x: 29;  --y: 293; }
+.view--02 { --x: 196; --y: 307; }
+.view--07 { --x: 140; --y: 264; }
+.view--01 { --x: 101; --y: 352; --layer: 8; }
+
+/* Пульт: колбы слева, большая карточка справа, панель под кнопкой. */
+.mixer { height: calc(490 * var(--unit)); }
+.mixer > *, .pipes > *, .project > * {
+  margin: calc(var(--y) * var(--unit)) 0 0 calc(var(--x) * var(--unit));
+}
+
+.mixer__wires--wide,
+.pipes__tubes--wide { display: none; }
+
+.mixer__wires--phone {
+  --x: 0;
+  --y: 0;
+  display: block;
+  width: calc(120 * var(--unit));
+}
+
+.mixer__dot { stroke-width: 8; }
+.flask--left  { --x: 35.25; --y: 102; }
+.flask--right { --x: 90.25; --y: 81; }
+.switch { --x: 17; --y: 238; }
+.mixer__view { --x: 166; --y: 103; scale: 1.65; }
+.mixer__start { --px: calc(.442 * var(--unit)); --x: 92; --y: 269; }
+
+.levels {
+  --x: 49;
+  --y: 395;
+  width: calc(194 * var(--unit));
+  padding-inline: calc(28 * var(--unit));
+  justify-content: space-between;
+}
+
+/* Трубы: шарики проходят по укороченным маршрутам, геккон под трубами. */
+.pipes { height: calc(485 * var(--unit)); }
+.pipes__tubes--phone { display: block; width: 100%; }
+.pipe__channel { stroke-width: 3; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 8%)); }
+.pipe__ball { stroke-width: 31; }
+.pipe--1 .pipe__ball--green  { --at: 13.7; --roll: -6; }
+.pipe--1 .pipe__ball--violet { --at: 23.5; --roll: 5; }
+.pipe--1 .pipe__ball--orange { --at: 90; --roll: 4; }
+.pipe--2 .pipe__ball--pink   { --at: 26; --roll: 8; }
+.pipe--2 .pipe__ball--blue   { --at: 44.5; --roll: 8; }
+.pipe--2 .pipe__ball--yellow { --at: 63.5; --roll: -5; }
+.pipe--3 .pipe__ball--mint   { --at: 17; --roll: -12; --color: #32f4ba; --roll-time: 7s; }
+.pipe--3 .pipe__ball--cyan   { --at: 44; --roll: 17; }
+.pipe--4 .pipe__ball--joy-1  { --roll: 2; }
+.pipe--4 .pipe__ball--joy-2  { --at: 24; --roll: 7; }
+.pipe--4 .pipe__ball--joy-3  { --at: 63; --roll: -7; }
+
+.pipes__gecko { --x: 54; --y: 298; width: calc(176 * var(--unit)); }
+.pipes__heading { --x: 158; --y: 28; width: calc(130 * var(--unit)); }
+.pipes__title { font-size: calc(15 * var(--unit)); line-height: 1.1; }
+.pipes__subtitle { font-size: calc(10 * var(--unit)); line-height: 1.35; }
+
+/* Квадраты в колонку, лапы слева, вертикальный график справа. */
+.project {
+  /* До поворота вертикальный график шире экрана. */
+  grid-template-columns: minmax(0, 1fr);
+  height: calc(545 * var(--unit));
+}
+.project__frame { display: none; }
+.project__title {
+  --y: 0;
+  background: var(--c-paper);
+  border-block: 1px solid #cfcfcf;
+  font-size: calc(15 * var(--unit));
+  line-height: calc(39 * var(--unit));
+}
+
+.project__tiles {
+  --px: calc(.395 * var(--unit));
+  --y: 75;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: calc(14.5 * var(--unit));
+}
+
+.tile__paw {
+  left: 0;
+  bottom: 50%;
+  height: calc(235 * var(--px));
+  translate: -50% 0;
+  rotate: -90deg;
+  transform-origin: bottom center;
+}
+
+.tile--sea .tile__paw img { bottom: calc(11 * var(--px)); }
+.tile--sun .tile__paw img { bottom: calc(70 * var(--px)); }
+.tile--pink .tile__paw img { bottom: calc(-32 * var(--px)); }
+.tile--sun { --drop: 125; }
+.tile--pink { --drop: 55; }
+.tile--pink .tile__paw img { scale: 1 1.16; transform-origin: bottom; }
+
+/* В мобильной композиции фиолетовый шарик начинает путь сверху. */
+.tile--pink .tile__ball {
+  cy: 45px;
+  --route: path("M225 45H45");
+}
+
+.graph {
+  --px: calc(.334 * var(--unit));
+  --x: 266;
+  --y: 79;
+  transform-origin: top left;
+  rotate: 90deg;
+}
+
+.credits {
+  --x: 12;
+  --y: 455;
+  width: calc(268 * var(--unit));
+  font-size: calc(10 * var(--unit));
+  line-height: 1.4;
+}
+.credits__team { width: auto; }

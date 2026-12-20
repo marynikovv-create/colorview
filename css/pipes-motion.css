@@ -1,0 +1,28 @@
+/* Экран 3 — движение.
+
+   Цветные шарики катаются внутри труб: каждый откатывается на --roll и обратно,
+   у каждого свой темп. Формула положения — в pipes.css.
+   Анимация --idle (0 → 1) общая с экраном 2 (@keyframes idle — в mixer-motion.css). */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .pipe__ball {
+    animation: idle var(--roll-time) ease-in-out var(--roll-delay, 0ms) infinite alternate;
+  }
+
+  .pipe--1 .pipe__ball--green  { --roll-time: 7000ms; }
+  .pipe--1 .pipe__ball--orange { --roll-time: 9000ms;  --roll-delay: -3000ms; }
+  .pipe--1 .pipe__ball--violet { --roll-time: 8000ms;  --roll-delay: -5000ms; }
+
+  .pipe--2 .pipe__ball--pink   { --roll-time: 10000ms; --roll-delay: -2000ms; }
+  .pipe--2 .pipe__ball--blue   { --roll-time: 6000ms; }
+  .pipe--2 .pipe__ball--yellow { --roll-time: 8500ms;  --roll-delay: -4000ms; }
+  .pipe--2 .pipe__ball--mint   { --roll-time: 11000ms; --roll-delay: -1000ms; }
+
+  .pipe--3 .pipe__ball--yellow { --roll-time: 9500ms; }
+  .pipe--3 .pipe__ball--cyan   { --roll-time: 7500ms;  --roll-delay: -6000ms; }
+
+  .pipe--4 .pipe__ball--joy-1  { --roll-time: 6500ms; }
+  .pipe--4 .pipe__ball--joy-2  { --roll-time: 8000ms;  --roll-delay: -2500ms; }
+  .pipe--4 .pipe__ball--joy-3  { --roll-time: 9000ms;  --roll-delay: -4500ms; }
+}

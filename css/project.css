@@ -1,0 +1,152 @@
+/* Экран 4. «Спроецируй цвет»: квадраты → лапы геккона → плашка-скобка с надписью → график → подвал.
+   Раскладка — grid-стопка, как на остальных экранах: все слои в ячейке 1 / 1,
+   место — отступами от левого верхнего угла экрана (числа — пиксели Figma).
+   Порядок в разметке = порядок слоёв: лапы лежат на квадратах, плашка закрывает верх лап. */
+
+.project {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  height: calc(900 * var(--px));
+}
+
+.project > * {
+  grid-area: 1 / 1;
+  margin: calc(var(--y) * var(--px)) 0 0 calc(var(--x) * var(--px));
+}
+
+/* ---------- Плашка-скобка ---------- */
+
+/* Плашка закрывает верх лап при любом положении. */
+.project__frame,
+.project__title {
+  position: relative;
+  z-index: 1;
+}
+
+.project__frame {
+  --x: 0;
+  --y: 0;
+  width: calc(1280 * var(--px));
+  overflow: visible;
+  fill: var(--c-paper);
+  stroke: #cfcfcf;
+  stroke-width: 2;
+}
+
+.project__title {
+  --x: 0;
+  --y: 110;
+  justify-self: stretch;
+  font-size: calc(21 * var(--px));
+  font-weight: 400;
+  line-height: calc(27 * var(--px));
+  text-align: center;
+}
+
+/* ---------- Квадраты и лапы ---------- */
+
+.project__tiles {
+  --x: 0;
+  --y: 344;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: calc(130 * var(--px));
+}
+
+.tile {
+  position: relative;
+  width: calc(270 * var(--px));
+  cursor: pointer;
+}
+
+.tile__picture {
+  width: 100%;
+  outline-offset: calc(6 * var(--px));
+}
+
+.tile__picture:focus-visible {
+  outline: calc(2 * var(--px)) solid var(--c-ink);
+}
+
+/* Зона наведения неподвижна, пока сама лапа опускается поверх всех слоёв SVG. */
+.tile__paw {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: calc(45 * var(--px));
+  width: calc(180 * var(--px));
+  height: calc(176 * var(--px));
+}
+
+.tile__paw img {
+  position: absolute;
+  bottom: calc(22 * var(--px));
+  width: 100%;
+  pointer-events: none;
+}
+
+.tile--sun .tile__paw img { bottom: calc(12 * var(--px)); }
+.tile--sea .tile__paw img {
+  bottom: calc(-30 * var(--px));
+  scale: -1 1;
+}
+
+/* ---------- График ---------- */
+
+.graph {
+  --x: 125;
+  --y: 688;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  width: calc(1032 * var(--px));
+  height: calc(34 * var(--px));
+  border: calc(2 * var(--px)) solid var(--c-ink);
+  border-radius: calc(17 * var(--px));
+  background: var(--c-card);
+}
+
+.graph__capsule,
+.graph__ball {
+  grid-area: 1 / 1;
+  margin-left: calc(var(--x) * var(--px));
+  border-radius: calc(13 * var(--px));
+}
+
+.graph__capsule {
+  --x: 465;
+  width: calc(83 * var(--px));
+  height: calc(24 * var(--px));
+  background: #e1e1e1;
+}
+
+/* x — левый край шарика от левого края дорожки */
+.graph__ball {
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
+  background: var(--c-ink);
+}
+
+.graph__ball--1 { --x: 246; }
+.graph__ball--2 { --x: 422; }
+.graph__ball--3 { --x: 816; }
+
+/* ---------- Подвал ---------- */
+
+.credits {
+  --x: 53;
+  --y: 800;
+  display: flex;
+  justify-content: space-between;
+  width: calc(1174 * var(--px));
+  color: #9a9a9a;
+  font-size: calc(13 * var(--px));
+  line-height: calc(17 * var(--px));
+}
+
+.credits__team {
+  width: calc(180 * var(--px));
+}

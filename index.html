@@ -15,6 +15,13 @@
   <link rel="stylesheet" href="css/cover-motion.css">
   <link rel="stylesheet" href="css/mixer.css">
   <link rel="stylesheet" href="css/mixer-motion.css">
+  <link rel="stylesheet" href="css/pipes.css">
+  <link rel="stylesheet" href="css/pipes-motion.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/project-motion.css">
+  <!--Адаптация под разные устройства-->
+  <link rel="stylesheet" href="css/tablet.css" media="(min-width: 640px) and (max-width: 1024px)">
+  <link rel="stylesheet" href="css/phone.css" media="(width < 640px)">
 </head>
 <body>
   <main class="poster">
@@ -97,7 +104,7 @@
       <!-- Провода: по ним бегут точки — анимируется положение на линии, поэтому SVG в разметке.
            Координаты — в системе экрана из Figma (viewBox начинается с 276, 48).
            Точка — штрих нулевой длины с круглым концом, бежит через stroke-dashoffset. -->
-      <svg class="mixer__wires" viewBox="276 48 374 658" aria-hidden="true">
+      <svg class="mixer__wires mixer__wires--wide" viewBox="276 48 374 658" aria-hidden="true">
         <g fill="none" stroke="#313131">
           <path class="mixer__wire" id="wire-top" d="M426 327V78A20 20 0 0 0 406 58H306A20 20 0 0 0 286 78V327" stroke-width="2"/>
           <path class="mixer__wire" id="wire-bottom" d="M640 695H446A20 20 0 0 1 426 675V380" stroke-width="2"/>
@@ -105,6 +112,24 @@
           <path class="mixer__dot mixer__dot--bottom" d="M640 695H446A20 20 0 0 1 426 675V380" pathLength="100"/>
         </g>
       </svg>
+
+      <!-- На телефоне нижний провод идёт от левой колбы. -->
+      <svg class="mixer__wires mixer__wires--phone" viewBox="0 0 120 365" aria-hidden="true">
+        <g fill="none" stroke="#313131" stroke-width="0.8">
+          <path id="phone-wire-top" d="M106 100V44A8 8 0 0 0 98 36H59A8 8 0 0 0 51 44V116" pathLength="100"/>
+          <path id="phone-wire-bottom" d="M110 352H59A8 8 0 0 1 51 344V171" pathLength="100"/>
+          <use class="mixer__dot mixer__dot--top" href="#phone-wire-top"/>
+          <use class="mixer__dot mixer__dot--bottom" href="#phone-wire-bottom"/>
+        </g>
+      </svg>
+
+      <!-- На узких экранах обложка и пульт видны одновременно. -->
+      <figure class="mixer__view view--01" aria-hidden="true">
+        <figcaption class="view__caption">View <span class="view__number">01</span></figcaption>
+        <div class="view__photo">
+          <img class="view__ink" src="img/view-01.svg" width="172" height="223" alt="">
+        </div>
+      </figure>
 
       <!-- Колбы: цветные полосы стоят, шарики ходят каждый в своей полосе -->
       <div class="flask flask--left" aria-hidden="true">
@@ -154,6 +179,158 @@
         <label class="mixer__press mixer__press--b" for="mixer-press-b"></label>
         <label class="mixer__press mixer__press--c" for="mixer-press-c"></label>
       </div>
+
+    </section>
+
+    <!-- Экран 3. Трубы с цветными шариками, геккон анфас, «Положительные эмоции».
+         Трубы — SVG в разметке: шарики катаются по линии трубы, как точки по проводам на экране 2.
+         Контуры труб и траектории шариков заданы отдельно, чтобы скруглить обе стороны изгибов. -->
+    <section class="pipes" aria-labelledby="pipes-title">
+
+      <svg class="pipes__tubes pipes__tubes--wide" viewBox="0 0 1280 720" aria-hidden="true">
+        <defs>
+          <path id="pipe-1" d="M-40 186H216A41 41 0 0 1 257 227V522A41 41 0 0 1 216 563H-40" pathLength="100"/>
+          <path id="pipe-2" d="M-40 300H427A41 41 0 0 0 468 259V182A41 41 0 0 1 509 141H1320" pathLength="100"/>
+          <path id="pipe-3" d="M918 148L1045 275A75 75 0 0 0 1098 297H1320" pathLength="100"/>
+          <path id="pipe-4" d="M906 545H1320" pathLength="100"/>
+        </defs>
+
+        <g class="pipe pipe--1">
+          <path class="pipe__channel" d="M-160 145H254A44 44 0 0 1 298 189V560A44 44 0 0 1 254 604H-160
+            V522H188A28 28 0 0 0 216 494V255A28 28 0 0 0 188 227H-160Z"/>
+          <use class="pipe__ball pipe__ball--green" href="#pipe-1"/>
+          <use class="pipe__ball pipe__ball--orange" href="#pipe-1"/>
+          <use class="pipe__ball pipe__ball--violet" href="#pipe-1"/>
+        </g>
+        <g class="pipe pipe--2">
+          <path class="pipe__channel" d="M-160 259H399A28 28 0 0 0 427 231V144A44 44 0 0 1 471 100H1440
+            V182H537A28 28 0 0 0 509 210V297A44 44 0 0 1 465 341H-160Z"/>
+          <use class="pipe__ball pipe__ball--pink" href="#pipe-2"/>
+          <use class="pipe__ball pipe__ball--blue" href="#pipe-2"/>
+          <use class="pipe__ball pipe__ball--yellow" href="#pipe-2"/>
+          <use class="pipe__ball pipe__ball--mint" href="#pipe-2"/>
+        </g>
+        <g class="pipe pipe--3">
+          <path class="pipe__channel" d="M889 177A41 41 0 0 1 947 119L1072 244A41 41 0 0 0 1101 256H1440
+            V338H1050A41 41 0 0 1 1021 326Z"/>
+          <use class="pipe__ball pipe__ball--yellow" href="#pipe-3"/>
+          <use class="pipe__ball pipe__ball--cyan" href="#pipe-3"/>
+        </g>
+        <!-- Труба «Положительных эмоций»: три жёлтых шарика -->
+        <g class="pipe pipe--4">
+          <path class="pipe__channel" d="M1440 504H906A41 41 0 0 0 906 586H1440Z"/>
+          <use class="pipe__ball pipe__ball--joy-1" href="#pipe-4"/>
+          <use class="pipe__ball pipe__ball--joy-2" href="#pipe-4"/>
+          <use class="pipe__ball pipe__ball--joy-3" href="#pipe-4"/>
+        </g>
+      </svg>
+
+      <!-- Вертикальная разводка труб для телефона, со своими траекториями. -->
+      <svg class="pipes__tubes pipes__tubes--phone" viewBox="0 0 292 345" aria-hidden="true">
+        <defs>
+          <path id="phone-pipe-1" d="M-20 38H104Q122 38 122 56V194Q122 212 104 212H-20" pathLength="100"/>
+          <path id="phone-pipe-2" d="M-20 306H46Q63 306 63 289V127Q63 109 81 109H312" pathLength="100"/>
+          <path id="phone-pipe-3" d="M173 110L230 167Q236 173 245 173H312" pathLength="100"/>
+          <path id="phone-pipe-4" d="M188 231H332" pathLength="100"/>
+        </defs>
+        <g class="pipe pipe--1">
+          <path class="pipe__channel" d="M-20 20H119Q140 20 140 41V209Q140 230 119 230H-20V194H81Q104 194 104 171V79Q104 56 81 56H-20Z"/>
+          <use class="pipe__ball pipe__ball--green" href="#phone-pipe-1"/>
+          <use class="pipe__ball pipe__ball--orange" href="#phone-pipe-1"/>
+          <use class="pipe__ball pipe__ball--violet" href="#phone-pipe-1"/>
+        </g>
+        <g class="pipe pipe--2">
+          <path class="pipe__channel" d="M-20 288H23Q45 288 45 266V112Q45 91 66 91H312V127H104Q81 127 81 150V303Q81 324 60 324H-20Z"/>
+          <use class="pipe__ball pipe__ball--pink" href="#phone-pipe-2"/>
+          <use class="pipe__ball pipe__ball--blue" href="#phone-pipe-2"/>
+          <use class="pipe__ball pipe__ball--yellow" href="#phone-pipe-2"/>
+        </g>
+        <g class="pipe pipe--3">
+          <path class="pipe__channel" d="M160 123A18 18 0 0 1 186 97L238 149Q244 155 252 155H312V191H232Q224 191 218 185Z"/>
+          <use class="pipe__ball pipe__ball--mint" href="#phone-pipe-3"/>
+          <use class="pipe__ball pipe__ball--cyan" href="#phone-pipe-3"/>
+        </g>
+        <g class="pipe pipe--4">
+          <path class="pipe__channel" d="M312 213H188A18 18 0 0 0 188 249H312Z"/>
+          <use class="pipe__ball pipe__ball--joy-1" href="#phone-pipe-4"/>
+          <use class="pipe__ball pipe__ball--joy-2" href="#phone-pipe-4"/>
+          <use class="pipe__ball pipe__ball--joy-3" href="#phone-pipe-4"/>
+        </g>
+      </svg>
+
+      <img class="pipes__gecko" src="img/gecko-front.svg" width="374" height="361" alt="" decoding="async">
+
+      <hgroup class="pipes__heading">
+        <h2 class="pipes__title" id="pipes-title">Положительные эмоции</h2>
+        <p class="pipes__subtitle">в памяти Color view</p>
+      </hgroup>
+
+    </section>
+
+    <!-- Экран 4. «Спроецируй цвет»: плашка-скобка, из-под неё свисают лапы геккона
+         и касаются трёх цветных квадратов; длинный график с чёрными шариками; подвал.
+         У каждого квадрата один шарик (фиолетовый, красный, синий) сдвигается при наведении. -->
+    <section class="project" aria-labelledby="project-title">
+
+      <ul class="project__tiles">
+        <li class="tile tile--pink">
+          <svg class="tile__picture" viewBox="0 0 270 270" tabindex="0" role="img" aria-label="Розовый квадрат с фиолетовым шариком">
+            <path fill="#ff84d6" d="M45 0H225A45 45 0 0 1 270 45V225H135V180H45Z"/>
+            <path fill="#ff91df" d="M90 90H225A45 45 0 0 1 270 135V225A45 45 0 0 1 225 270H135V135Z"/>
+            <rect fill="#ff69e1" x="90" y="90" width="90" height="180" rx="45"/>
+            <rect fill="#51b1e9" width="90" height="180" rx="45"/>
+            <circle fill="#519fe3" cx="45" cy="45" r="45"/>
+            <path fill="#ff3fc0" d="M45 180A45 45 0 0 0 90 135A45 45 0 0 0 135 180A45 45 0 0 1 180 225A45 45 0 0 0 225 270H45A45 45 0 0 1 45 180Z"/>
+            <circle class="tile__ball" fill="#c94bea" cx="225" cy="225" r="45"/>
+          </svg>
+          <span class="tile__paw"><img src="img/gecko-paw.svg" width="180" height="300" alt=""></span>
+        </li>
+        <li class="tile tile--sun">
+          <svg class="tile__picture" viewBox="0 0 270 270" tabindex="0" role="img" aria-label="Жёлтый квадрат с красным шариком">
+            <rect fill="#ffcf40" width="90" height="180" rx="45"/>
+            <path fill="#ffaf20" d="M0 135A45 45 0 0 1 45 90A45 45 0 0 0 90 45H135V135H225V270H45A45 45 0 0 1 0 225Z"/>
+            <path fill="#faff34" d="M135 180A45 45 0 0 0 180 135A45 45 0 0 1 270 135V225H135Z"/>
+            <rect fill="#fbea00" x="90" y="180" width="180" height="90" rx="45"/>
+            <path fill="#ff7f7f" d="M90 45A45 45 0 0 1 135 0H225A45 45 0 0 1 225 90A45 45 0 0 0 180 135A45 45 0 0 1 90 135Z"/>
+            <circle class="tile__ball" fill="#ff4646" cx="225" cy="45" r="45"/>
+          </svg>
+          <span class="tile__paw"><img src="img/gecko-paw.svg" width="180" height="300" alt=""></span>
+        </li>
+        <li class="tile tile--sea">
+          <svg class="tile__picture" viewBox="0 0 270 270" tabindex="0" role="img" aria-label="Бирюзовый квадрат с синим шариком">
+            <rect fill="#51b1e9" y="0" width="90" height="180" rx="45"/>
+            <path fill="#47e9e5" d="M45 0H225A45 45 0 0 1 225 90H135A45 45 0 0 0 90 135A45 45 0 0 0 45 90A45 45 0 0 1 45 0Z"/>
+            <circle fill="#51b1e9" cx="225" cy="45" r="45"/>
+            <path fill="#5ae5aa" d="M45 135H180V225A45 45 0 0 1 135 270H45Z"/>
+            <rect fill="#32d4a9" y="90" width="90" height="180" rx="45"/>
+            <rect fill="#8a44c8" x="180" y="90" width="90" height="180" rx="45"/>
+            <path fill="#51f5d6" d="M135 90H225V180H135A45 45 0 0 1 135 90Z"/>
+            <path fill="#5ed0df" d="M180 135A45 45 0 1 1 225 180H180Z"/>
+            <circle class="tile__ball" fill="#2a60ee" cx="45" cy="135" r="45"/>
+          </svg>
+          <span class="tile__paw"><img src="img/gecko-paw.svg" width="180" height="300" alt=""></span>
+        </li>
+      </ul>
+
+      <!-- Плашка-скобка: линии приходят из-за краёв экрана и обнимают надпись -->
+      <svg class="project__frame" viewBox="0 0 1280 172" aria-hidden="true">
+        <path d="M-10 4H33A20 20 0 0 1 53 24V148A20 20 0 0 0 73 168H1207A20 20 0 0 0 1227 148V24A20 20 0 0 1 1247 4H1290"/>
+      </svg>
+
+      <h2 class="project__title" id="project-title">Спроецируй цвет</h2>
+
+      <!-- График: в дорожке ходят чёрные шарики, серая капсула стоит -->
+      <div class="graph" aria-hidden="true">
+        <span class="graph__capsule"></span>
+        <span class="graph__ball graph__ball--1"></span>
+        <span class="graph__ball graph__ball--2"></span>
+        <span class="graph__ball graph__ball--3"></span>
+      </div>
+
+      <footer class="credits">
+        <p class="credits__author">Барышева Мария</p>
+        <p class="credits__team">Группа: БД3266<br>Куратор: Сергей Гриднев</p>
+      </footer>
 
     </section>
 

@@ -1,0 +1,88 @@
+/* Экран 3. Трубы с цветными шариками → геккон анфас → «Положительные эмоции».
+   Раскладка — grid-стопка, как на экранах 1 и 2: все слои в ячейке 1 / 1,
+   место — отступами от левого верхнего угла экрана (числа — пиксели Figma). */
+
+.pipes {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  height: calc(720 * var(--px));
+}
+
+.pipes > * {
+  grid-area: 1 / 1;
+  margin: calc(var(--y) * var(--px)) 0 0 calc(var(--x) * var(--px));
+}
+
+/* ---------- Трубы ----------
+   SVG на всю ширину экрана, viewBox — в пикселях Figma, концы труб уходят за края. */
+
+.pipes__tubes {
+  --x: 0;
+  --y: 0;
+  width: calc(1280 * var(--px));
+}
+
+.pipes__tubes--phone { display: none; }
+
+.pipe__channel {
+  fill: var(--c-photo);
+  stroke: var(--c-card);
+  stroke-width: 8;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 6%));
+}
+
+/* Шарик — штрих нулевой длины с круглым концом, как точки на проводах (экран 2).
+   Длина пути условно 100: --at — где шарик стоит в макете, --roll — насколько откатывается
+   (минус — назад по трубе). --idle анимируется в pipes-motion.css */
+.pipe__ball {
+  fill: none;
+  stroke: var(--color);
+  stroke-linecap: round;
+  stroke-width: 72;
+  stroke-dasharray: 0 100;
+  stroke-dashoffset: calc(-1 * (var(--at) + var(--roll) * var(--idle)));
+}
+
+.pipe--1 .pipe__ball--green  { --at: 16.1; --roll: 12;  --color: #9aef69; }
+.pipe--1 .pipe__ball--orange { --at: 53.4; --roll: 8;  --color: #ffaf20; }
+.pipe--1 .pipe__ball--violet { --at: 83.6; --roll: -8;  --color: #8a44c8; }
+
+.pipe--2 .pipe__ball--pink   { --at: 9.7;  --roll: 10;  --color: #ff3fc4; }
+.pipe--2 .pipe__ball--blue   { --at: 38.8; --roll: 6;   --color: #51a6e6; }
+.pipe--2 .pipe__ball--yellow { --at: 50.7; --roll: 5;   --color: #ffd23f; }
+.pipe--2 .pipe__ball--mint   { --at: 65.5; --roll: -4;  --color: #32f4ba; }
+
+.pipe--3 .pipe__ball--yellow { --at: 17.9; --roll: 20;  --color: #ffcf40; }
+.pipe--3 .pipe__ball--cyan   { --at: 69.3; --roll: -14; --color: #31d8d8; }
+
+.pipe--4 .pipe__ball         { --color: #ffd23f; }
+.pipe--4 .pipe__ball--joy-1  { --at: 0;    --roll: 2; }
+.pipe--4 .pipe__ball--joy-2  { --at: 20.4; --roll: 10; }
+.pipe--4 .pipe__ball--joy-3  { --at: 62.3; --roll: -8; }
+
+/* ---------- Геккон анфас ---------- */
+
+.pipes__gecko {
+  --x: 427;
+  --y: 345;
+  width: calc(374 * var(--px));
+}
+
+/* ---------- «Положительные эмоции» ---------- */
+
+.pipes__heading {
+  --x: 900;
+  --y: 438;
+}
+
+.pipes__title {
+  font-size: calc(21 * var(--px));
+  font-weight: 400;
+  line-height: calc(27 * var(--px));
+}
+
+.pipes__subtitle {
+  font-size: calc(12 * var(--px));
+  line-height: calc(16 * var(--px));
+}

@@ -79,7 +79,8 @@
 .view--07 { --x: 730;  --y: 300; --angle: -10; --layer: 6; }
 
 /* Сама карточка-полароид: подпись сверху, «снимок» под ней */
-.view__card {
+.view__card,
+.mixer__view {
   display: grid;
   row-gap: calc(1 * var(--px));
   padding: calc(2 * var(--px)) calc(13 * var(--px)) calc(10 * var(--px));
