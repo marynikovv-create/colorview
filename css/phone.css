@@ -72,12 +72,12 @@
 .pipes__tubes--phone { display: block; width: 100%; }
 .pipe__channel { stroke-width: 3; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 8%)); }
 .pipe__ball { stroke-width: 31; }
-.pipe--1 .pipe__ball--green  { --at: 13.7; --roll: -6; }
-.pipe--1 .pipe__ball--violet { --at: 23.5; --roll: 5; }
+.pipe--1 .pipe__ball--green  { --at: 14; --roll: -6; }
+.pipe--1 .pipe__ball--violet { --at: 24; --roll: 5; }
 .pipe--1 .pipe__ball--orange { --at: 90; --roll: 4; }
-.pipe--2 .pipe__ball--pink   { --at: 26; --roll: 8; }
-.pipe--2 .pipe__ball--blue   { --at: 44.5; --roll: 8; }
-.pipe--2 .pipe__ball--yellow { --at: 63.5; --roll: -5; }
+.pipe--2 .pipe__ball--pink   { --at: 25; }
+.pipe--2 .pipe__ball--blue   { --at: 45; }
+.pipe--2 .pipe__ball--yellow { --at: 63; }
 .pipe--3 .pipe__ball--mint   { --at: 17; --roll: -12; --color: #32f4ba; --roll-time: 7s; }
 .pipe--3 .pipe__ball--cyan   { --at: 44; --roll: 17; }
 .pipe--4 .pipe__ball--joy-1  { --roll: 2; }

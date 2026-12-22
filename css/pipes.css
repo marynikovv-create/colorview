@@ -44,17 +44,19 @@
   stroke-dashoffset: calc(-1 * (var(--at) + var(--roll) * var(--idle)));
 }
 
-.pipe--1 .pipe__ball--green  { --at: 16.1; --roll: 12;  --color: #9aef69; }
-.pipe--1 .pipe__ball--orange { --at: 53.4; --roll: 8;  --color: #ffaf20; }
-.pipe--1 .pipe__ball--violet { --at: 83.6; --roll: -8;  --color: #8a44c8; }
+.pipe--1 .pipe__ball--green  { --at: 16; --roll: 12;  --color: #9aef69; }
+.pipe--1 .pipe__ball--orange { --at: 53; --roll: 8;  --color: #ffaf20; }
+.pipe--1 .pipe__ball--violet { --at: 83; --roll: -8;  --color: #8a44c8; }
 
-.pipe--2 .pipe__ball--pink   { --at: 9.7;  --roll: 10;  --color: #ff3fc4; }
-.pipe--2 .pipe__ball--blue   { --at: 38.8; --roll: 6;   --color: #51a6e6; }
-.pipe--2 .pipe__ball--yellow { --at: 50.7; --roll: 5;   --color: #ffd23f; }
-.pipe--2 .pipe__ball--mint   { --at: 65.5; --roll: -4;  --color: #32f4ba; }
+/* Труба 2: шарики идут по кругу — за цикл каждый проходит всю трубу */
+.pipe--2 .pipe__ball         { --roll: 100; }
+.pipe--2 .pipe__ball--pink   { --at: 16; --color: #ff3fc4; }
+.pipe--2 .pipe__ball--blue   { --at: 41; --color: #51a6e6; }
+.pipe--2 .pipe__ball--yellow { --at: 51; --color: #ffd23f; }
+.pipe--2 .pipe__ball--mint   { --at: 64; --color: #32f4ba; }
 
-.pipe--3 .pipe__ball--yellow { --at: 17.9; --roll: 20;  --color: #ffcf40; }
-.pipe--3 .pipe__ball--cyan   { --at: 69.3; --roll: -14; --color: #31d8d8; }
+.pipe--3 .pipe__ball--yellow { --at: 18; --roll: 20;  --color: #ffcf40; }
+.pipe--3 .pipe__ball--cyan   { --at: 70; --roll: -14; --color: #31d8d8; }
 
 .pipe--4 .pipe__ball         { --color: #ffd23f; }
 .pipe--4 .pipe__ball--joy-1  { --at: 0;    --roll: 2; }
