@@ -151,8 +151,8 @@
 /* ---------- Панель уровней ---------- */
 
 .levels {
-  --x: 901;
-  --y: 160;
+  --x: 895;
+  --y: 237;
   display: flex;
   gap: calc(15 * var(--px));
   padding: calc(15 * var(--px)) calc(12 * var(--px)) calc(11 * var(--px)) calc(16 * var(--px));
@@ -188,7 +188,7 @@
   height: calc((var(--level) + 60) * var(--px));
   margin-bottom: calc(-60 * var(--px));
   border-radius: calc(10 * var(--px));
-  background: linear-gradient(#363636, #666 calc(var(--level) * var(--px)), #666);
+  background: #666666;
 }
 
 .levels__item--1 { --level: 97; }

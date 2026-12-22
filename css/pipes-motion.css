@@ -9,20 +9,23 @@
   .pipe__ball {
     animation: idle var(--roll-time) ease-in-out var(--roll-delay, 0ms) infinite alternate;
   }
+  /* Труба 1 */
+.pipe--1 .pipe__ball--green  { --roll-time: 6000ms; }
+.pipe--1 .pipe__ball--orange { --roll-time: 7500ms; --roll-delay: -3000ms; }
+.pipe--1 .pipe__ball--violet { --roll-time: 6500ms; --roll-delay: -5000ms; }
 
-  .pipe--1 .pipe__ball--green  { --roll-time: 7000ms; }
-  .pipe--1 .pipe__ball--orange { --roll-time: 9000ms;  --roll-delay: -3000ms; }
-  .pipe--1 .pipe__ball--violet { --roll-time: 8000ms;  --roll-delay: -5000ms; }
+/* Труба 2 */
+.pipe--2 .pipe__ball--pink   { --roll-time: 8000ms; --roll-delay: -2000ms; }
+.pipe--2 .pipe__ball--blue   { --roll-time: 5000ms; }
+.pipe--2 .pipe__ball--yellow { --roll-time: 7000ms; --roll-delay: -4000ms; }
+.pipe--2 .pipe__ball--mint   { --roll-time: 9000ms; --roll-delay: -1000ms; }
 
-  .pipe--2 .pipe__ball--pink   { --roll-time: 10000ms; --roll-delay: -2000ms; }
-  .pipe--2 .pipe__ball--blue   { --roll-time: 6000ms; }
-  .pipe--2 .pipe__ball--yellow { --roll-time: 8500ms;  --roll-delay: -4000ms; }
-  .pipe--2 .pipe__ball--mint   { --roll-time: 11000ms; --roll-delay: -1000ms; }
+/* Труба 3 */
+.pipe--3 .pipe__ball--yellow { --roll-time: 7500ms; }
+.pipe--3 .pipe__ball--cyan   { --roll-time: 6000ms; --roll-delay: -6000ms; }
 
-  .pipe--3 .pipe__ball--yellow { --roll-time: 9500ms; }
-  .pipe--3 .pipe__ball--cyan   { --roll-time: 7500ms;  --roll-delay: -6000ms; }
-
-  .pipe--4 .pipe__ball--joy-1  { --roll-time: 6500ms; }
-  .pipe--4 .pipe__ball--joy-2  { --roll-time: 8000ms;  --roll-delay: -2500ms; }
-  .pipe--4 .pipe__ball--joy-3  { --roll-time: 9000ms;  --roll-delay: -4500ms; }
+/* Труба 4 */
+.pipe--4 .pipe__ball--joy-1  { --roll-time: 5500ms; }
+.pipe--4 .pipe__ball--joy-2  { --roll-time: 6500ms; --roll-delay: -2500ms; }
+.pipe--4 .pipe__ball--joy-3  { --roll-time: 7500ms; --roll-delay: -4500ms; }
 }
