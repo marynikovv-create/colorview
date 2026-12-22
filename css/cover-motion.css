@@ -30,7 +30,7 @@
     transition: --hue 1600ms ease-in-out, --blur 1600ms ease-in-out;
   }
 }
-
+/* ИИ: Claude Code помог с написанием анимации от прокрутки страницы. Запись №3 в README */
 @media (width > 1024px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     .view--01,

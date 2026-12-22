@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Color View — спроецируй цвет</title>
-  <meta name="description" content="Веб-плакат Color View: цвет, эмоции и память о них.">
+  <meta name="description" content="Веб-плакат Color View.">
 
   <link rel="preload" href="fonts/tt-autonomous-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/involve-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -166,7 +166,7 @@
         <li class="levels__item levels__item--5"><span class="levels__track"><span class="levels__bar"></span></span>1</li>
       </ul>
 
-      <!-- Зона запуска: геккон и кнопка. Каждое нажатие — рывок анимаций пульта и новый цвет каракули View 01.
+      <!-- Зона запуска: геккон и кнопка. Каждое нажатие — рывок анимаций пульта и новый цвет View 01.
            Три радиокнопки по кругу (a → b → c → a): над зоной всегда видна label следующей,
            поэтому каждое нажатие меняет состояние и перезапускает рывок (.poster:has(…:checked)) -->
       <div class="mixer__start">
@@ -182,9 +182,8 @@
 
     </section>
 
-    <!-- Экран 3. Трубы с цветными шариками, геккон анфас, «Положительные эмоции».
-         Трубы — SVG в разметке: шарики катаются по линии трубы, как точки по проводам на экране 2.
-         На изгибе обе стенки и путь шарика — дуги с одним центром, поэтому шарик везде касается стенок. -->
+    <!-- Экран 3. 
+       Трубы с цветными шариками. -->
     <section class="pipes" aria-labelledby="pipes-title">
 
       <svg class="pipes__tubes pipes__tubes--wide" viewBox="0 0 1280 720" aria-hidden="true">
@@ -216,7 +215,7 @@
           <use class="pipe__ball pipe__ball--yellow" href="#pipe-3"/>
           <use class="pipe__ball pipe__ball--cyan" href="#pipe-3"/>
         </g>
-        <!-- Труба «Положительных эмоций»: три жёлтых шарика -->
+        
         <g class="pipe pipe--4">
           <path class="pipe__channel" d="M1440 504H906A41 41 0 0 0 906 586H1440Z"/>
           <use class="pipe__ball pipe__ball--joy-1" href="#pipe-4"/>
@@ -225,7 +224,7 @@
         </g>
       </svg>
 
-      <!-- Вертикальная разводка труб для телефона, со своими траекториями. -->
+      <!-- Вертикальная разводка труб для телефона. -->
       <svg class="pipes__tubes pipes__tubes--phone" viewBox="0 0 292 345" aria-hidden="true">
         <defs>
           <path id="phone-pipe-1" d="M-20 38H88A34 34 0 0 1 122 72V178A34 34 0 0 1 88 212H-20" pathLength="100"/>
@@ -267,8 +266,7 @@
 
     </section>
 
-    <!-- Экран 4. «Спроецируй цвет»: плашка-скобка, из-под неё свисают лапы геккона
-         и касаются трёх цветных квадратов; длинный график с чёрными шариками; подвал.
+    <!-- Экран 4. 
          У каждого квадрата один шарик (фиолетовый, красный, синий) сдвигается при наведении. -->
     <section class="project" aria-labelledby="project-title">
 
